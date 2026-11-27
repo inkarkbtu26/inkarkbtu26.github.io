@@ -28,3 +28,42 @@ def fine(speed, limit):
 print(fine(65, 60))
 print(fine(75, 60))
 print(fine(90, 60))
+
+def meeting_room(hours, day):
+    price = hours * 10000
+    if day == "суббота" or day == "воскресенье":
+        price = price * 1.5
+    if price > 50000:
+        price = price * 0.9
+    return price
+print(meeting_room(2, "суббота"))
+print(meeting_room(3, "воскресенье"))
+
+
+print("1 госпошлина, 2 консультация, 3 штраф за скорость, 4 аренда переговорной")
+
+try:
+    choice = int(input("Что считаем? "))
+    if choice == 1:
+        amount = int(input("Сумма иска: "))
+        result = fee(amount)
+        print("Госпошлина:", result)
+        elif choice == 2:
+        hours = int(input("Количество часов: "))
+        client = input("Тип клиента (студент/компания): ")
+        result = consult(hours, client)
+        print("Стоимость консультации:", result)
+    elif choice == 3:
+        speed = int(input("Скорость: "))
+        limit = int(input("Ограничение скорости: "))
+        result = fine(speed, limit)
+        print("Штраф:", result)
+    elif choice == 4:
+        hours = int(input("Количество часов: "))
+        day = input("День недели: ")
+        result = meeting_room(hours, day)
+        print("Стоимость аренды переговорной: ", result)
+    else:
+        print("Неверный выбор")
+except ValueError:
+    print("Ошибка; введите число")
